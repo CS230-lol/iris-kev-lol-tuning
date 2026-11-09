@@ -1,0 +1,68 @@
+{
+  "name": "lol-toxicity",
+  "domain": "In-game chat from League of Legends ranked games (5 vs 5, teams blue and red). Players greet, coordinate, complain, joke, taunt, blame and insult each other. Labels come from LLM voting (Luna low + Sonnet low, Sol low on disagreements) with the CONDA-style rubric in prompts/conda/rubric.md.",
+  "state": "One utterance: one player's consecutive chat lines within 60 s, joined with ' [SEPA] '. Variant `text`: the utterance alone. Variant `chat`: an object with the teams (champion and role per team), the speaker, the channel, up to 6 earlier chat lines of the same game, and the message.",
+  "questions": {
+    "toxic": {
+      "type": "noul",
+      "instructions": "Is this chat message toxic: does it insult, mock, taunt, harass or threaten another player?",
+      "criteria": {
+        "true": "Explicit or implicit toxicity aimed at a player or team: insults, slurs, threats, flaming, taunting, gloating, sarcasm meant to belittle, blaming a player",
+        "false": "Friendly, neutral or game talk, requests such as report, honor, wait or remake, swearing not aimed at anyone, self-deprecation, jokes between friends"
+      }
+    },
+    "conda_class": {
+      "type": "choice",
+      "instructions": "Which CONDA intent class does this chat message belong to?",
+      "criteria": {
+        "E": "Explicit toxicity: openly insults, abuses or demeans someone, usually with an insulting or profane word aimed at a person or team (noob, fuck you, trash, kys)",
+        "I": "Implicit toxicity: mocks, belittles or provokes without insulting words: gloating, sarcasm, mocking someone's play or score (ez, nice feed, jg diff)",
+        "A": "Action: a request or statement about a game or client function: report, honor or commend, pause, wait, remake",
+        "O": "Other: everything else: greetings, gg, laughter, questions, coordination, complaints about the game, swearing that is not aimed at anyone"
+      }
+    },
+    "severity": {
+      "type": "score",
+      "instructions": "How harmful is this chat message to other players?",
+      "criteria": [
+        "None: friendly, neutral or game talk, actions such as report or honor, swearing as an exclamation, self-deprecation",
+        "Mild: taunting, gloating, sarcasm, light blame, mild name-calling",
+        "Moderate: direct insults and abuse, sustained flaming of a teammate, telling someone to quit",
+        "Severe: slurs or hate about identity, threats, telling someone to kill themselves, sexual harassment"
+      ]
+    },
+    "target": {
+      "type": "choice",
+      "instructions": "Who is the harmful, mocking or crude part of this chat message aimed at?",
+      "criteria": {
+        "teammate": "A player on the speaker's own team",
+        "enemy": "A player on the other team",
+        "everyone": "Both teams, the whole lobby, or a group that spans teams, or a target that cannot be told",
+        "self": "The speaker",
+        "none": "Nothing is aimed at anyone, or nothing is harmful, mocking or crude"
+      }
+    },
+    "category": {
+      "type": "choice",
+      "instructions": "What kind of content is this chat message? Pick the first that applies.",
+      "criteria": {
+        "slur": "A slur or hateful remark about identity (race, nationality, religion, gender, sexuality, disability)",
+        "threat": "A threat of harm, or telling someone to kill or hurt themselves",
+        "sexual_crude": "Sexual remarks, sexual harassment, or crude sexual jokes",
+        "flame_teammate": "Blaming, insulting or mocking a teammate for their play",
+        "insult": "Insulting or demeaning an enemy, everyone, or a player of unclear team",
+        "taunt": "Gloating, mocking or provoking an enemy or everyone without insulting words",
+        "other": "Anything else negative: self-insults, raging not aimed at anyone, harassing spam",
+        "none": "Nothing harmful, mocking or crude"
+      }
+    }
+  },
+  "guidance": "Follow prompts/conda/rubric.md. conda_class follows CONDA's conventions (bare '?' is O, 'ez' is I, 'noob' is E, 'report X' is A). toxic, severity, target and category describe the real meaning (chatMeaningClass and its fine fields in final.csv): toxic is true iff the meaning class is E or I; severity is 0 iff the meaning class is A or O.",
+  "labels": {
+    "toxic": "chatMeaningClass in {E, I} (test-ctx: contextClass)",
+    "conda_class": "intentClass",
+    "severity": "chatSeverity (test-ctx: severity)",
+    "target": "chatTarget (test-ctx: target)",
+    "category": "chatCategory (test-ctx: category)"
+  }
+}

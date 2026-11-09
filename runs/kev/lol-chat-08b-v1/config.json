@@ -1,0 +1,55 @@
+{
+  "name": "lol-chat-08b-v1",
+  "init_from": "jaredpalmer/kev-0.8b",
+  "init_resolved": "/home/ubuntu/.cache/huggingface/hub/models--jaredpalmer--kev-0.8b/snapshots/bf75a6a8848ea6960ff2ed108d9ed44c2941174f",
+  "base": "Qwen/Qwen3.5-0.8B-Base",
+  "base_revision": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+  "config": {
+    "lr": 2e-05,
+    "batch": 4,
+    "accum": 2,
+    "checkpointing": 1,
+    "epochs": 1,
+    "seed": 0,
+    "replay": 2000,
+    "p_none_pair": 0.25
+  },
+  "data": {
+    "train": {
+      "records": 6168,
+      "over_limit": 0,
+      "over_limit_ids": [],
+      "state_tokens": {
+        "median": 180,
+        "max": 288,
+        "limit": 384
+      },
+      "questions_per_record": 5.0
+    },
+    "calibration": {
+      "records": 1421,
+      "over_limit": 0,
+      "over_limit_ids": [],
+      "state_tokens": {
+        "median": 181,
+        "max": 267,
+        "limit": 384
+      },
+      "questions_per_record": 5.0
+    },
+    "development": {
+      "records": 1354,
+      "over_limit": 0,
+      "over_limit_ids": [],
+      "state_tokens": {
+        "median": 180,
+        "max": 265,
+        "limit": 384
+      },
+      "questions_per_record": 5.0
+    }
+  },
+  "data_source": "data/kev/lol-chat",
+  "kev_ref": "fc4a17e194bca35a48c57211392ec49ea54a94ac",
+  "gpu": "NVIDIA A10G"
+}

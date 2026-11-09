@@ -1,0 +1,553 @@
+### Sun Nov  8 02:05:30 UTC 2026 text 0.8b run=lol-text-08b-s1
+name, memory.used [MiB], memory.total [MiB]
+NVIDIA A10G, 0 MiB, 23028 MiB
+=== 02:05 kev_ec2 validate --data data/kev/lol-text --init-from jaredpalmer/kev-0.8b
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 2114.18it/s]
+{
+ "base": "Qwen/Qwen3.5-0.8B-Base",
+ "partitions": {
+  "train": {
+   "records": 4347,
+   "over_limit": 0,
+   "over_limit_ids": [],
+   "state_tokens": {
+    "median": 6,
+    "max": 101,
+    "limit": 384
+   },
+   "questions_per_record": 5.0
+  },
+  "calibration": {
+   "records": 1421,
+   "over_limit": 0,
+   "over_limit_ids": [],
+   "state_tokens": {
+    "median": 4,
+    "max": 71,
+    "limit": 384
+   },
+   "questions_per_record": 5.0
+  },
+  "development": {
+   "records": 1354,
+   "over_limit": 0,
+   "over_limit_ids": [],
+   "state_tokens": {
+    "median": 4,
+    "max": 81,
+    "limit": 384
+   },
+   "questions_per_record": 5.0
+  },
+  "test": {
+   "records": 2729,
+   "over_limit": 0,
+   "over_limit_ids": [],
+   "state_tokens": {
+    "median": 4,
+    "max": 139,
+    "limit": 384
+   },
+   "questions_per_record": 5.0
+  },
+  "test-ctx": {
+   "records": 2729,
+   "over_limit": 0,
+   "over_limit_ids": [],
+   "state_tokens": {
+    "median": 4,
+    "max": 139,
+    "limit": 384
+   },
+   "questions_per_record": 5.0
+  }
+ }
+}
+=== 02:05 kev_ec2 train --data data/kev/lol-text --name lol-text-08b-s1 --init-from jaredpalmer/kev-0.8b --seed 1
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 2134.14it/s]
+[02:06:18] Qwen/Qwen3.5-0.8B-Base from jaredpalmer/kev-0.8b; config {"lr": 2e-05, "batch": 4, "accum": 2, "checkpointing": 1, "epochs": 1, "seed": 1, "replay": 2000, "p_none_pair": 0.25}; data {'train': 4347, 'calibration': 1421, 'development': 1354}
+[02:06:18] training: kev.train --data /home/ubuntu/lol/runs/kev/lol-text-08b-s1/data/train.jsonl --init_from jaredpalmer/kev-0.8b --out /home/ubuntu/lol/runs/kev/lol-text-08b-s1/checkpoint --device cuda --dtype bf16 --base Qwen/Qwen3.5-0.8B-Base --lora 16 --head_dim 256 --lora_targets all --option_isolation 0 --special_embeddings 0 --weights_dtype fp32 --epochs 1 --lr 2e-05 --batch 4 --accum 2 --checkpointing 1 --seed 1 --p_none_pair 0.25 --base_revision dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68 --suite /home/ubuntu/kev/evals/v7/decision-v7 --replay 2000
+delta: warm start from /home/ubuntu/.cache/huggingface/hub/models--jaredpalmer--kev-0.8b/snapshots/bf75a6a8848ea6960ff2ed108d9ed44c2941174f: 372 lora tensors and the pointer head loaded
+device=cuda world=1 trainable params=11.3M
+replay: 2000 of 12576 suite training records mixed with 4347 from /home/ubuntu/lol/runs/kev/lol-text-08b-s1/data/train.jsonl
+ep0 step 10/794 loss 1.020 kl 0.000 anchor 0.000 0.162s/rec
+ep0 step 20/794 loss 1.126 kl 0.000 anchor 0.000 0.167s/rec
+ep0 step 30/794 loss 0.856 kl 0.000 anchor 0.000 0.166s/rec
+ep0 step 40/794 loss 1.022 kl 0.000 anchor 0.000 0.167s/rec
+ep0 step 50/794 loss 0.728 kl 0.000 anchor 0.000 0.174s/rec
+ep0 step 60/794 loss 0.762 kl 0.000 anchor 0.000 0.172s/rec
+ep0 step 70/794 loss 0.789 kl 0.000 anchor 0.000 0.170s/rec
+ep0 step 80/794 loss 0.744 kl 0.000 anchor 0.000 0.171s/rec
+ep0 step 90/794 loss 0.669 kl 0.000 anchor 0.000 0.169s/rec
+ep0 step 100/794 loss 0.733 kl 0.000 anchor 0.000 0.169s/rec
+ep0 step 110/794 loss 0.612 kl 0.000 anchor 0.000 0.175s/rec
+ep0 step 120/794 loss 0.796 kl 0.000 anchor 0.000 0.175s/rec
+ep0 step 130/794 loss 0.672 kl 0.000 anchor 0.000 0.174s/rec
+ep0 step 140/794 loss 0.748 kl 0.000 anchor 0.000 0.175s/rec
+ep0 step 150/794 loss 0.713 kl 0.000 anchor 0.000 0.177s/rec
+ep0 step 160/794 loss 0.751 kl 0.000 anchor 0.000 0.180s/rec
+ep0 step 170/794 loss 0.637 kl 0.000 anchor 0.000 0.184s/rec
+ep0 step 180/794 loss 0.956 kl 0.000 anchor 0.000 0.185s/rec
+ep0 step 190/794 loss 0.751 kl 0.000 anchor 0.000 0.187s/rec
+ep0 step 200/794 loss 0.535 kl 0.000 anchor 0.000 0.187s/rec
+ep0 step 210/794 loss 0.797 kl 0.000 anchor 0.000 0.187s/rec
+ep0 step 220/794 loss 0.745 kl 0.000 anchor 0.000 0.187s/rec
+ep0 step 230/794 loss 0.895 kl 0.000 anchor 0.000 0.187s/rec
+ep0 step 240/794 loss 0.819 kl 0.000 anchor 0.000 0.187s/rec
+ep0 step 250/794 loss 0.629 kl 0.000 anchor 0.000 0.188s/rec
+ep0 step 260/794 loss 0.641 kl 0.000 anchor 0.000 0.187s/rec
+ep0 step 270/794 loss 0.649 kl 0.000 anchor 0.000 0.187s/rec
+ep0 step 280/794 loss 0.677 kl 0.000 anchor 0.000 0.187s/rec
+ep0 step 290/794 loss 0.718 kl 0.000 anchor 0.000 0.187s/rec
+ep0 step 300/794 loss 0.655 kl 0.000 anchor 0.000 0.186s/rec
+ep0 step 310/794 loss 0.730 kl 0.000 anchor 0.000 0.186s/rec
+ep0 step 320/794 loss 0.744 kl 0.000 anchor 0.000 0.188s/rec
+ep0 step 330/794 loss 0.578 kl 0.000 anchor 0.000 0.188s/rec
+ep0 step 340/794 loss 0.589 kl 0.000 anchor 0.000 0.188s/rec
+ep0 step 350/794 loss 0.622 kl 0.000 anchor 0.000 0.188s/rec
+ep0 step 360/794 loss 0.612 kl 0.000 anchor 0.000 0.188s/rec
+ep0 step 370/794 loss 0.743 kl 0.000 anchor 0.000 0.188s/rec
+ep0 step 380/794 loss 0.574 kl 0.000 anchor 0.000 0.188s/rec
+ep0 step 390/794 loss 0.574 kl 0.000 anchor 0.000 0.189s/rec
+ep0 step 400/794 loss 0.755 kl 0.000 anchor 0.000 0.189s/rec
+ep0 step 410/794 loss 0.704 kl 0.000 anchor 0.000 0.189s/rec
+ep0 step 420/794 loss 0.624 kl 0.000 anchor 0.000 0.191s/rec
+ep0 step 430/794 loss 0.642 kl 0.000 anchor 0.000 0.191s/rec
+ep0 step 440/794 loss 0.697 kl 0.000 anchor 0.000 0.190s/rec
+ep0 step 450/794 loss 0.794 kl 0.000 anchor 0.000 0.189s/rec
+ep0 step 460/794 loss 0.847 kl 0.000 anchor 0.000 0.190s/rec
+ep0 step 470/794 loss 0.543 kl 0.000 anchor 0.000 0.190s/rec
+ep0 step 480/794 loss 0.676 kl 0.000 anchor 0.000 0.191s/rec
+ep0 step 490/794 loss 0.628 kl 0.000 anchor 0.000 0.191s/rec
+ep0 step 500/794 loss 0.716 kl 0.000 anchor 0.000 0.191s/rec
+ep0 step 510/794 loss 0.863 kl 0.000 anchor 0.000 0.192s/rec
+ep0 step 520/794 loss 0.492 kl 0.000 anchor 0.000 0.192s/rec
+ep0 step 530/794 loss 0.817 kl 0.000 anchor 0.000 0.191s/rec
+ep0 step 540/794 loss 0.643 kl 0.000 anchor 0.000 0.191s/rec
+ep0 step 550/794 loss 0.666 kl 0.000 anchor 0.000 0.193s/rec
+ep0 step 560/794 loss 0.623 kl 0.000 anchor 0.000 0.192s/rec
+ep0 step 570/794 loss 0.711 kl 0.000 anchor 0.000 0.192s/rec
+ep0 step 580/794 loss 0.574 kl 0.000 anchor 0.000 0.192s/rec
+ep0 step 590/794 loss 0.600 kl 0.000 anchor 0.000 0.193s/rec
+ep0 step 600/794 loss 0.624 kl 0.000 anchor 0.000 0.193s/rec
+ep0 step 610/794 loss 0.538 kl 0.000 anchor 0.000 0.193s/rec
+ep0 step 620/794 loss 0.581 kl 0.000 anchor 0.000 0.193s/rec
+ep0 step 630/794 loss 0.671 kl 0.000 anchor 0.000 0.192s/rec
+ep0 step 640/794 loss 0.657 kl 0.000 anchor 0.000 0.192s/rec
+ep0 step 650/794 loss 0.861 kl 0.000 anchor 0.000 0.192s/rec
+ep0 step 660/794 loss 0.631 kl 0.000 anchor 0.000 0.192s/rec
+ep0 step 670/794 loss 0.726 kl 0.000 anchor 0.000 0.191s/rec
+ep0 step 680/794 loss 0.690 kl 0.000 anchor 0.000 0.191s/rec
+ep0 step 690/794 loss 0.663 kl 0.000 anchor 0.000 0.191s/rec
+ep0 step 700/794 loss 0.479 kl 0.000 anchor 0.000 0.191s/rec
+ep0 step 710/794 loss 0.550 kl 0.000 anchor 0.000 0.192s/rec
+ep0 step 720/794 loss 0.541 kl 0.000 anchor 0.000 0.192s/rec
+ep0 step 730/794 loss 0.698 kl 0.000 anchor 0.000 0.192s/rec
+ep0 step 740/794 loss 0.552 kl 0.000 anchor 0.000 0.192s/rec
+ep0 step 750/794 loss 0.538 kl 0.000 anchor 0.000 0.192s/rec
+ep0 step 760/794 loss 0.632 kl 0.000 anchor 0.000 0.193s/rec
+ep0 step 770/794 loss 0.646 kl 0.000 anchor 0.000 0.192s/rec
+ep0 step 780/794 loss 0.622 kl 0.000 anchor 0.000 0.193s/rec
+ep0 step 790/794 loss 0.623 kl 0.000 anchor 0.000 0.192s/rec
+saved /home/ubuntu/lol/runs/kev/lol-text-08b-s1/checkpoint
+[02:35:21] scoring lol-text-08b-s1 on 1421 calibration + 1354 development records
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:   0%|          | 1/320 [00:00<01:01,  5.21it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 1127.93it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+evaluated 50/1421
+evaluated 100/1421
+evaluated 150/1421
+evaluated 200/1421
+evaluated 250/1421
+evaluated 300/1421
+evaluated 350/1421
+evaluated 400/1421
+evaluated 450/1421
+evaluated 500/1421
+evaluated 550/1421
+evaluated 600/1421
+evaluated 650/1421
+evaluated 700/1421
+evaluated 750/1421
+evaluated 800/1421
+evaluated 850/1421
+evaluated 900/1421
+evaluated 950/1421
+evaluated 1000/1421
+evaluated 1050/1421
+evaluated 1100/1421
+evaluated 1150/1421
+evaluated 1200/1421
+evaluated 1250/1421
+evaluated 1300/1421
+evaluated 1350/1421
+evaluated 1400/1421
+evaluated 50/1354
+evaluated 100/1354
+evaluated 150/1354
+evaluated 200/1354
+evaluated 250/1354
+evaluated 300/1354
+evaluated 350/1354
+evaluated 400/1354
+evaluated 450/1354
+evaluated 500/1354
+evaluated 550/1354
+evaluated 600/1354
+evaluated 650/1354
+evaluated 700/1354
+evaluated 750/1354
+evaluated 800/1354
+evaluated 850/1354
+evaluated 900/1354
+evaluated 950/1354
+evaluated 1000/1354
+evaluated 1050/1354
+evaluated 1100/1354
+evaluated 1150/1354
+evaluated 1200/1354
+evaluated 1250/1354
+evaluated 1300/1354
+evaluated 1350/1354
+[02:39:44] scoring the baseline jaredpalmer/kev-0.8b on the same records
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 149.79it/s]
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:   0%|          | 1/320 [00:00<00:37,  8.44it/s]Loading weights:  75%|███████▍  | 239/320 [00:00<00:00, 1281.35it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 1160.95it/s]
+evaluated 50/1421
+evaluated 100/1421
+evaluated 150/1421
+evaluated 200/1421
+evaluated 250/1421
+evaluated 300/1421
+evaluated 350/1421
+evaluated 400/1421
+evaluated 450/1421
+evaluated 500/1421
+evaluated 550/1421
+evaluated 600/1421
+evaluated 650/1421
+evaluated 700/1421
+evaluated 750/1421
+evaluated 800/1421
+evaluated 850/1421
+evaluated 900/1421
+evaluated 950/1421
+evaluated 1000/1421
+evaluated 1050/1421
+evaluated 1100/1421
+evaluated 1150/1421
+evaluated 1200/1421
+evaluated 1250/1421
+evaluated 1300/1421
+evaluated 1350/1421
+evaluated 1400/1421
+evaluated 50/1354
+evaluated 100/1354
+evaluated 150/1354
+evaluated 200/1354
+evaluated 250/1354
+evaluated 300/1354
+evaluated 350/1354
+evaluated 400/1354
+evaluated 450/1354
+evaluated 500/1354
+evaluated 550/1354
+evaluated 600/1354
+evaluated 650/1354
+evaluated 700/1354
+evaluated 750/1354
+evaluated 800/1354
+evaluated 850/1354
+evaluated 900/1354
+evaluated 950/1354
+evaluated 1000/1354
+evaluated 1050/1354
+evaluated 1100/1354
+evaluated 1150/1354
+evaluated 1200/1354
+evaluated 1250/1354
+evaluated 1300/1354
+evaluated 1350/1354
+[02:44:06] regression check: 410 public decision-v7 development records
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:   0%|          | 1/320 [00:00<00:51,  6.21it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 1284.79it/s]
+evaluated 50/410
+evaluated 100/410
+evaluated 150/410
+evaluated 200/410
+evaluated 250/410
+evaluated 300/410
+evaluated 350/410
+evaluated 400/410
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files:  11%|█         | 1/9 [00:00<00:01,  6.36it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 56.65it/s]
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:   0%|          | 1/320 [00:00<00:37,  8.44it/s]Loading weights:  75%|███████▌  | 240/320 [00:00<00:00, 1278.14it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 1181.19it/s]
+evaluated 50/410
+evaluated 100/410
+evaluated 150/410
+evaluated 200/410
+evaluated 250/410
+evaluated 300/410
+evaluated 350/410
+evaluated 400/410
+
+== development (6770 questions), fitted temperature 1.15 (baseline 1.62)
+                                           jaredpalmer/kev-0.8b raw  jaredpalmer/kev-0.8b calibrated              lol-text-08b-s1 raw       lol-text-08b-s1 calibrated
+accuracy                                                      0.522                            0.522                            0.746                            0.746
+brier (lower is better)                                       0.608                            0.591                            0.344                            0.341
+nll (lower is better)                                         1.195                            1.125                            0.609                            0.603
+ece (lower is better)                                         0.120                            0.035                            0.041                            0.027
+confident errors (p>=0.9, wrong)                              0.035                            0.002                            0.018                            0.009
+coverage at 5% error                                           0.00                             0.00                             0.39                             0.40
+mean confidence                                               0.642                            0.530                            0.787                            0.759
+
+per question (calibrated accuracy / brier):
+  category                 baseline 0.647 / 0.623   finetuned 0.699 / 0.401   n=1354
+  conda_class              baseline 0.688 / 0.430   finetuned 0.776 / 0.304   n=1354
+  severity                 baseline 0.261 / 0.765   finetuned 0.755 / 0.326   n=1354
+  target                   baseline 0.301 / 0.730   finetuned 0.716 / 0.382   n=1354
+  toxic                    baseline 0.713 / 0.407   finetuned 0.783 / 0.291   n=1354
+  acc delta (finetuned - baseline): +0.224  95% CI [+0.211, +0.236]  significant
+  brier delta (finetuned - baseline): -0.250  95% CI [-0.262, -0.238]  significant
+  ece delta (finetuned - baseline): -0.008  95% CI [-0.025, +0.008]
+
+== regression check on 410 public decision-v7 development records (raw logits): baseline acc 0.823 brier 0.276 -> finetuned acc 0.816 brier 0.301
+
+200 wrong answers listed in errors.jsonl (most confident first)
+
+reports in runs/kev/lol-text-08b-s1/ (result.json, errors.jsonl, train.log); checkpoint in /home/ubuntu/lol/runs/kev/lol-text-08b-s1/checkpoint
+=== 02:44 kev_ec2 evaluate --dev data/kev/lol-text/test.jsonl --cal data/kev/lol-text/calibration.jsonl --run runs/kev/lol-text-08b-s1/checkpoint --name lol-text-08b-s1-test
+[02:44:55] scoring runs/kev/lol-text-08b-s1/checkpoint on {'development': 2729, 'calibration': 1421}
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:   0%|          | 1/320 [00:00<00:43,  7.27it/s]Loading weights:  82%|████████▏ | 263/320 [00:00<00:00, 1334.53it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 1163.34it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+evaluated 50/1421
+evaluated 100/1421
+evaluated 150/1421
+evaluated 200/1421
+evaluated 250/1421
+evaluated 300/1421
+evaluated 350/1421
+evaluated 400/1421
+evaluated 450/1421
+evaluated 500/1421
+evaluated 550/1421
+evaluated 600/1421
+evaluated 650/1421
+evaluated 700/1421
+evaluated 750/1421
+evaluated 800/1421
+evaluated 850/1421
+evaluated 900/1421
+evaluated 950/1421
+evaluated 1000/1421
+evaluated 1050/1421
+evaluated 1100/1421
+evaluated 1150/1421
+evaluated 1200/1421
+evaluated 1250/1421
+evaluated 1300/1421
+evaluated 1350/1421
+evaluated 1400/1421
+evaluated 50/2729
+evaluated 100/2729
+evaluated 150/2729
+evaluated 200/2729
+evaluated 250/2729
+evaluated 300/2729
+evaluated 350/2729
+evaluated 400/2729
+evaluated 450/2729
+evaluated 500/2729
+evaluated 550/2729
+evaluated 600/2729
+evaluated 650/2729
+evaluated 700/2729
+evaluated 750/2729
+evaluated 800/2729
+evaluated 850/2729
+evaluated 900/2729
+evaluated 950/2729
+evaluated 1000/2729
+evaluated 1050/2729
+evaluated 1100/2729
+evaluated 1150/2729
+evaluated 1200/2729
+evaluated 1250/2729
+evaluated 1300/2729
+evaluated 1350/2729
+evaluated 1400/2729
+evaluated 1450/2729
+evaluated 1500/2729
+evaluated 1550/2729
+evaluated 1600/2729
+evaluated 1650/2729
+evaluated 1700/2729
+evaluated 1750/2729
+evaluated 1800/2729
+evaluated 1850/2729
+evaluated 1900/2729
+evaluated 1950/2729
+evaluated 2000/2729
+evaluated 2050/2729
+evaluated 2100/2729
+evaluated 2150/2729
+evaluated 2200/2729
+evaluated 2250/2729
+evaluated 2300/2729
+evaluated 2350/2729
+evaluated 2400/2729
+evaluated 2450/2729
+evaluated 2500/2729
+evaluated 2550/2729
+evaluated 2600/2729
+evaluated 2650/2729
+evaluated 2700/2729
+
+== development (13645 questions), fitted temperature 1.15
+                                           lol-text-08b-s1-test raw  lol-text-08b-s1-test calibrated
+accuracy                                                      0.728                            0.728
+brier (lower is better)                                       0.368                            0.363
+nll (lower is better)                                         0.648                            0.638
+ece (lower is better)                                         0.057                            0.030
+confident errors (p>=0.9, wrong)                              0.027                            0.015
+coverage at 5% error                                           0.31                             0.32
+mean confidence                                               0.785                            0.757
+
+per question (calibrated accuracy / brier):
+  category                 0.682 / 0.426   n=2729
+  conda_class              0.767 / 0.314   n=2729
+  severity                 0.733 / 0.356   n=2729
+  target                   0.689 / 0.406   n=2729
+  toxic                    0.767 / 0.314   n=2729
+
+200 wrong answers listed in errors.jsonl (most confident first)
+
+reports in runs/kev/lol-text-08b-s1-test/ (result.json, errors.jsonl, development/report.json)
+=== 02:51 kev_ec2 compare --a lol-text-08b-s1-test --b lol-text-08b-base-test
+                                      lol-text-08b-s1-test  lol-text-08b-base-test
+accuracy                                             0.728                   0.512
+brier (lower is better)                              0.363                   0.605
+nll (lower is better)                                0.638                   1.150
+ece (lower is better)                                0.030                   0.026
+confident errors (p>=0.9, wrong)                     0.015                   0.003
+coverage at 5% error                                  0.32                    0.00
+mean confidence                                      0.757                   0.531
+acc delta (lol-text-08b-s1-test - lol-text-08b-base-test): +0.216  95% CI [+0.207, +0.226]  significant
+brier delta (lol-text-08b-s1-test - lol-text-08b-base-test): -0.242  95% CI [-0.251, -0.233]  significant
+ece delta (lol-text-08b-s1-test - lol-text-08b-base-test): +0.005  95% CI [-0.006, +0.013]
+=== 02:51 kev_ec2 evaluate --dev data/kev/lol-text/test-ctx.jsonl --cal data/kev/lol-text/calibration.jsonl --run runs/kev/lol-text-08b-s1/checkpoint --name lol-text-08b-s1-test-ctx
+[02:51:36] scoring runs/kev/lol-text-08b-s1/checkpoint on {'development': 2729, 'calibration': 1421}
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:   0%|          | 1/320 [00:00<00:40,  7.88it/s]Loading weights:  79%|███████▉  | 252/320 [00:00<00:00, 1332.80it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 1182.78it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+evaluated 50/1421
+evaluated 100/1421
+evaluated 150/1421
+evaluated 200/1421
+evaluated 250/1421
+evaluated 300/1421
+evaluated 350/1421
+evaluated 400/1421
+evaluated 450/1421
+evaluated 500/1421
+evaluated 550/1421
+evaluated 600/1421
+evaluated 650/1421
+evaluated 700/1421
+evaluated 750/1421
+evaluated 800/1421
+evaluated 850/1421
+evaluated 900/1421
+evaluated 950/1421
+evaluated 1000/1421
+evaluated 1050/1421
+evaluated 1100/1421
+evaluated 1150/1421
+evaluated 1200/1421
+evaluated 1250/1421
+evaluated 1300/1421
+evaluated 1350/1421
+evaluated 1400/1421
+evaluated 50/2729
+evaluated 100/2729
+evaluated 150/2729
+evaluated 200/2729
+evaluated 250/2729
+evaluated 300/2729
+evaluated 350/2729
+evaluated 400/2729
+evaluated 450/2729
+evaluated 500/2729
+evaluated 550/2729
+evaluated 600/2729
+evaluated 650/2729
+evaluated 700/2729
+evaluated 750/2729
+evaluated 800/2729
+evaluated 850/2729
+evaluated 900/2729
+evaluated 950/2729
+evaluated 1000/2729
+evaluated 1050/2729
+evaluated 1100/2729
+evaluated 1150/2729
+evaluated 1200/2729
+evaluated 1250/2729
+evaluated 1300/2729
+evaluated 1350/2729
+evaluated 1400/2729
+evaluated 1450/2729
+evaluated 1500/2729
+evaluated 1550/2729
+evaluated 1600/2729
+evaluated 1650/2729
+evaluated 1700/2729
+evaluated 1750/2729
+evaluated 1800/2729
+evaluated 1850/2729
+evaluated 1900/2729
+evaluated 1950/2729
+evaluated 2000/2729
+evaluated 2050/2729
+evaluated 2100/2729
+evaluated 2150/2729
+evaluated 2200/2729
+evaluated 2250/2729
+evaluated 2300/2729
+evaluated 2350/2729
+evaluated 2400/2729
+evaluated 2450/2729
+evaluated 2500/2729
+evaluated 2550/2729
+evaluated 2600/2729
+evaluated 2650/2729
+evaluated 2700/2729
+
+== development (13645 questions), fitted temperature 1.15
+                                           lol-text-08b-s1-test-ctx raw  lol-text-08b-s1-test-ctx calibrated
+accuracy                                                          0.699                                0.699
+brier (lower is better)                                           0.408                                0.401
+nll (lower is better)                                             0.716                                0.697
+ece (lower is better)                                             0.085                                0.057
+confident errors (p>=0.9, wrong)                                  0.039                                0.025
+coverage at 5% error                                               0.06                                 0.06
+mean confidence                                                   0.785                                0.757
+
+per question (calibrated accuracy / brier):
+  category                 0.645 / 0.483   n=2729
+  conda_class              0.767 / 0.314   n=2729
+  severity                 0.695 / 0.400   n=2729
+  target                   0.652 / 0.455   n=2729
+  toxic                    0.738 / 0.350   n=2729
+
+200 wrong answers listed in errors.jsonl (most confident first)
+
+reports in runs/kev/lol-text-08b-s1-test-ctx/ (result.json, errors.jsonl, development/report.json)
+=== 02:58 kev_ec2 compare --a lol-text-08b-s1-test-ctx --b lol-text-08b-base-test-ctx
+                                      lol-text-08b-s1-test-ctx  lol-text-08b-base-test-ctx
+accuracy                                                 0.699                       0.496
+brier (lower is better)                                  0.401                       0.622
+nll (lower is better)                                    0.697                       1.187
+ece (lower is better)                                    0.057                       0.040
+confident errors (p>=0.9, wrong)                         0.025                       0.004
+coverage at 5% error                                      0.06                        0.00
+mean confidence                                          0.757                       0.531
+acc delta (lol-text-08b-s1-test-ctx - lol-text-08b-base-test-ctx): +0.204  95% CI [+0.194, +0.212]  significant
+brier delta (lol-text-08b-s1-test-ctx - lol-text-08b-base-test-ctx): -0.221  95% CI [-0.231, -0.211]  significant
+ece delta (lol-text-08b-s1-test-ctx - lol-text-08b-base-test-ctx): +0.018  95% CI [+0.007, +0.027]  significant
+### Sun Nov  8 02:58:18 UTC 2026 done. Log: runs/kev/lol-text-08b-s1-20261108-0205.log

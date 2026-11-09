@@ -1,0 +1,13 @@
+# Large files live on Hugging Face (see README): Kev records, labels, checkpoints, per-question predictions
+data/
+labels/
+runs/kev/*/checkpoint/
+runs/kev/*/development/
+runs/kev/*/calibration/
+runs/kev/*/baseline/
+runs/kev/*/regression/
+runs/kev/*/data/
+__pycache__/
+*.pyc
+.DS_Store
+*.pem

@@ -1,0 +1,792 @@
+### Sat Nov  7 23:59:04 UTC 2026 chat 0.8b run=lol-chat-08b-v1
+name, memory.used [MiB], memory.total [MiB]
+NVIDIA A10G, 0 MiB, 23028 MiB
+=== 23:59 kev_ec2 validate --data data/kev/lol-chat --init-from jaredpalmer/kev-0.8b
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 1956.70it/s]
+{
+ "base": "Qwen/Qwen3.5-0.8B-Base",
+ "partitions": {
+  "train": {
+   "records": 6168,
+   "over_limit": 0,
+   "over_limit_ids": [],
+   "state_tokens": {
+    "median": 180,
+    "max": 288,
+    "limit": 384
+   },
+   "questions_per_record": 5.0
+  },
+  "calibration": {
+   "records": 1421,
+   "over_limit": 0,
+   "over_limit_ids": [],
+   "state_tokens": {
+    "median": 181,
+    "max": 267,
+    "limit": 384
+   },
+   "questions_per_record": 5.0
+  },
+  "development": {
+   "records": 1354,
+   "over_limit": 0,
+   "over_limit_ids": [],
+   "state_tokens": {
+    "median": 180,
+    "max": 265,
+    "limit": 384
+   },
+   "questions_per_record": 5.0
+  },
+  "test": {
+   "records": 2729,
+   "over_limit": 0,
+   "over_limit_ids": [],
+   "state_tokens": {
+    "median": 179,
+    "max": 310,
+    "limit": 384
+   },
+   "questions_per_record": 5.0
+  },
+  "test-ctx": {
+   "records": 2729,
+   "over_limit": 0,
+   "over_limit_ids": [],
+   "state_tokens": {
+    "median": 179,
+    "max": 310,
+    "limit": 384
+   },
+   "questions_per_record": 5.0
+  }
+ }
+}
+=== 23:59 kev_ec2 train --data data/kev/lol-chat --name lol-chat-08b-v1 --init-from jaredpalmer/kev-0.8b
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 2144.45it/s]
+[00:00:09] Qwen/Qwen3.5-0.8B-Base from jaredpalmer/kev-0.8b; config {"lr": 2e-05, "batch": 4, "accum": 2, "checkpointing": 1, "epochs": 1, "seed": 0, "replay": 2000, "p_none_pair": 0.25}; data {'train': 6168, 'calibration': 1421, 'development': 1354}
+[00:00:09] training: kev.train --data /home/ubuntu/lol/runs/kev/lol-chat-08b-v1/data/train.jsonl --init_from jaredpalmer/kev-0.8b --out /home/ubuntu/lol/runs/kev/lol-chat-08b-v1/checkpoint --device cuda --dtype bf16 --base Qwen/Qwen3.5-0.8B-Base --lora 16 --head_dim 256 --lora_targets all --option_isolation 0 --special_embeddings 0 --weights_dtype fp32 --epochs 1 --lr 2e-05 --batch 4 --accum 2 --checkpointing 1 --seed 0 --p_none_pair 0.25 --base_revision dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68 --suite /home/ubuntu/kev/evals/v7/decision-v7 --replay 2000
+delta: warm start from /home/ubuntu/.cache/huggingface/hub/models--jaredpalmer--kev-0.8b/snapshots/bf75a6a8848ea6960ff2ed108d9ed44c2941174f: 372 lora tensors and the pointer head loaded
+device=cuda world=1 trainable params=11.3M
+replay: 2000 of 12576 suite training records mixed with 6168 from /home/ubuntu/lol/runs/kev/lol-chat-08b-v1/data/train.jsonl
+ep0 step 10/1021 loss 1.073 kl 0.000 anchor 0.000 0.332s/rec
+ep0 step 20/1021 loss 0.849 kl 0.000 anchor 0.000 0.318s/rec
+ep0 step 30/1021 loss 0.845 kl 0.000 anchor 0.000 0.328s/rec
+ep0 step 40/1021 loss 1.054 kl 0.000 anchor 0.000 0.321s/rec
+ep0 step 50/1021 loss 0.809 kl 0.000 anchor 0.000 0.316s/rec
+ep0 step 60/1021 loss 1.037 kl 0.000 anchor 0.000 0.320s/rec
+ep0 step 70/1021 loss 0.809 kl 0.000 anchor 0.000 0.317s/rec
+ep0 step 80/1021 loss 0.656 kl 0.000 anchor 0.000 0.315s/rec
+ep0 step 90/1021 loss 0.997 kl 0.000 anchor 0.000 0.315s/rec
+ep0 step 100/1021 loss 0.755 kl 0.000 anchor 0.000 0.313s/rec
+ep0 step 110/1021 loss 0.607 kl 0.000 anchor 0.000 0.311s/rec
+ep0 step 120/1021 loss 0.829 kl 0.000 anchor 0.000 0.313s/rec
+ep0 step 130/1021 loss 0.630 kl 0.000 anchor 0.000 0.313s/rec
+ep0 step 140/1021 loss 0.578 kl 0.000 anchor 0.000 0.313s/rec
+ep0 step 150/1021 loss 0.732 kl 0.000 anchor 0.000 0.310s/rec
+ep0 step 160/1021 loss 0.664 kl 0.000 anchor 0.000 0.311s/rec
+ep0 step 170/1021 loss 0.738 kl 0.000 anchor 0.000 0.313s/rec
+ep0 step 180/1021 loss 0.652 kl 0.000 anchor 0.000 0.313s/rec
+ep0 step 190/1021 loss 0.715 kl 0.000 anchor 0.000 0.313s/rec
+ep0 step 200/1021 loss 0.676 kl 0.000 anchor 0.000 0.315s/rec
+ep0 step 210/1021 loss 0.527 kl 0.000 anchor 0.000 0.315s/rec
+ep0 step 220/1021 loss 0.738 kl 0.000 anchor 0.000 0.314s/rec
+ep0 step 230/1021 loss 0.667 kl 0.000 anchor 0.000 0.314s/rec
+ep0 step 240/1021 loss 0.665 kl 0.000 anchor 0.000 0.313s/rec
+ep0 step 250/1021 loss 0.634 kl 0.000 anchor 0.000 0.312s/rec
+ep0 step 260/1021 loss 0.727 kl 0.000 anchor 0.000 0.312s/rec
+ep0 step 270/1021 loss 0.601 kl 0.000 anchor 0.000 0.314s/rec
+ep0 step 280/1021 loss 0.484 kl 0.000 anchor 0.000 0.314s/rec
+ep0 step 290/1021 loss 0.561 kl 0.000 anchor 0.000 0.313s/rec
+ep0 step 300/1021 loss 0.664 kl 0.000 anchor 0.000 0.313s/rec
+ep0 step 310/1021 loss 0.564 kl 0.000 anchor 0.000 0.312s/rec
+ep0 step 320/1021 loss 0.770 kl 0.000 anchor 0.000 0.313s/rec
+ep0 step 330/1021 loss 0.411 kl 0.000 anchor 0.000 0.313s/rec
+ep0 step 340/1021 loss 0.565 kl 0.000 anchor 0.000 0.313s/rec
+ep0 step 350/1021 loss 0.373 kl 0.000 anchor 0.000 0.313s/rec
+ep0 step 360/1021 loss 0.592 kl 0.000 anchor 0.000 0.313s/rec
+ep0 step 370/1021 loss 0.690 kl 0.000 anchor 0.000 0.312s/rec
+ep0 step 380/1021 loss 0.540 kl 0.000 anchor 0.000 0.313s/rec
+ep0 step 390/1021 loss 0.538 kl 0.000 anchor 0.000 0.313s/rec
+ep0 step 400/1021 loss 0.480 kl 0.000 anchor 0.000 0.313s/rec
+ep0 step 410/1021 loss 0.498 kl 0.000 anchor 0.000 0.313s/rec
+ep0 step 420/1021 loss 0.406 kl 0.000 anchor 0.000 0.313s/rec
+ep0 step 430/1021 loss 0.635 kl 0.000 anchor 0.000 0.314s/rec
+ep0 step 440/1021 loss 0.830 kl 0.000 anchor 0.000 0.314s/rec
+ep0 step 450/1021 loss 0.361 kl 0.000 anchor 0.000 0.314s/rec
+ep0 step 460/1021 loss 0.514 kl 0.000 anchor 0.000 0.314s/rec
+ep0 step 470/1021 loss 0.505 kl 0.000 anchor 0.000 0.314s/rec
+ep0 step 480/1021 loss 0.527 kl 0.000 anchor 0.000 0.314s/rec
+ep0 step 490/1021 loss 0.445 kl 0.000 anchor 0.000 0.314s/rec
+ep0 step 500/1021 loss 0.587 kl 0.000 anchor 0.000 0.314s/rec
+ep0 step 510/1021 loss 0.377 kl 0.000 anchor 0.000 0.314s/rec
+ep0 step 520/1021 loss 0.491 kl 0.000 anchor 0.000 0.315s/rec
+ep0 step 530/1021 loss 0.643 kl 0.000 anchor 0.000 0.314s/rec
+ep0 step 540/1021 loss 0.464 kl 0.000 anchor 0.000 0.314s/rec
+ep0 step 550/1021 loss 0.563 kl 0.000 anchor 0.000 0.314s/rec
+ep0 step 560/1021 loss 0.545 kl 0.000 anchor 0.000 0.314s/rec
+ep0 step 570/1021 loss 0.732 kl 0.000 anchor 0.000 0.315s/rec
+ep0 step 580/1021 loss 0.474 kl 0.000 anchor 0.000 0.314s/rec
+ep0 step 590/1021 loss 0.455 kl 0.000 anchor 0.000 0.315s/rec
+ep0 step 600/1021 loss 0.534 kl 0.000 anchor 0.000 0.315s/rec
+ep0 step 610/1021 loss 0.803 kl 0.000 anchor 0.000 0.314s/rec
+ep0 step 620/1021 loss 0.564 kl 0.000 anchor 0.000 0.314s/rec
+ep0 step 630/1021 loss 0.603 kl 0.000 anchor 0.000 0.314s/rec
+ep0 step 640/1021 loss 0.680 kl 0.000 anchor 0.000 0.314s/rec
+ep0 step 650/1021 loss 0.564 kl 0.000 anchor 0.000 0.314s/rec
+ep0 step 660/1021 loss 0.483 kl 0.000 anchor 0.000 0.314s/rec
+ep0 step 670/1021 loss 0.675 kl 0.000 anchor 0.000 0.314s/rec
+ep0 step 680/1021 loss 0.539 kl 0.000 anchor 0.000 0.314s/rec
+ep0 step 690/1021 loss 0.490 kl 0.000 anchor 0.000 0.314s/rec
+ep0 step 700/1021 loss 0.470 kl 0.000 anchor 0.000 0.314s/rec
+ep0 step 710/1021 loss 0.470 kl 0.000 anchor 0.000 0.314s/rec
+ep0 step 720/1021 loss 0.661 kl 0.000 anchor 0.000 0.315s/rec
+ep0 step 730/1021 loss 0.422 kl 0.000 anchor 0.000 0.315s/rec
+ep0 step 740/1021 loss 0.694 kl 0.000 anchor 0.000 0.315s/rec
+ep0 step 750/1021 loss 0.554 kl 0.000 anchor 0.000 0.315s/rec
+ep0 step 760/1021 loss 0.674 kl 0.000 anchor 0.000 0.315s/rec
+ep0 step 770/1021 loss 0.489 kl 0.000 anchor 0.000 0.315s/rec
+ep0 step 780/1021 loss 0.435 kl 0.000 anchor 0.000 0.315s/rec
+ep0 step 790/1021 loss 0.571 kl 0.000 anchor 0.000 0.315s/rec
+ep0 step 800/1021 loss 0.508 kl 0.000 anchor 0.000 0.315s/rec
+ep0 step 810/1021 loss 0.647 kl 0.000 anchor 0.000 0.315s/rec
+ep0 step 820/1021 loss 0.595 kl 0.000 anchor 0.000 0.316s/rec
+ep0 step 830/1021 loss 0.516 kl 0.000 anchor 0.000 0.316s/rec
+ep0 step 840/1021 loss 0.406 kl 0.000 anchor 0.000 0.316s/rec
+ep0 step 850/1021 loss 0.500 kl 0.000 anchor 0.000 0.317s/rec
+ep0 step 860/1021 loss 0.733 kl 0.000 anchor 0.000 0.317s/rec
+ep0 step 870/1021 loss 0.472 kl 0.000 anchor 0.000 0.317s/rec
+ep0 step 880/1021 loss 0.446 kl 0.000 anchor 0.000 0.317s/rec
+ep0 step 890/1021 loss 0.486 kl 0.000 anchor 0.000 0.317s/rec
+ep0 step 900/1021 loss 0.447 kl 0.000 anchor 0.000 0.317s/rec
+ep0 step 910/1021 loss 0.479 kl 0.000 anchor 0.000 0.317s/rec
+ep0 step 920/1021 loss 0.531 kl 0.000 anchor 0.000 0.317s/rec
+ep0 step 930/1021 loss 0.459 kl 0.000 anchor 0.000 0.316s/rec
+ep0 step 940/1021 loss 0.510 kl 0.000 anchor 0.000 0.316s/rec
+ep0 step 950/1021 loss 0.495 kl 0.000 anchor 0.000 0.315s/rec
+ep0 step 960/1021 loss 0.566 kl 0.000 anchor 0.000 0.315s/rec
+ep0 step 970/1021 loss 0.343 kl 0.000 anchor 0.000 0.315s/rec
+ep0 step 980/1021 loss 0.458 kl 0.000 anchor 0.000 0.315s/rec
+ep0 step 990/1021 loss 0.651 kl 0.000 anchor 0.000 0.315s/rec
+ep0 step 1000/1021 loss 0.455 kl 0.000 anchor 0.000 0.315s/rec
+ep0 step 1010/1021 loss 0.557 kl 0.000 anchor 0.000 0.315s/rec
+ep0 step 1020/1021 loss 0.399 kl 0.000 anchor 0.000 0.315s/rec
+saved /home/ubuntu/lol/runs/kev/lol-chat-08b-v1/checkpoint
+[01:01:22] scoring lol-chat-08b-v1 on 1421 calibration + 1354 development records
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:   0%|          | 1/320 [00:00<00:46,  6.86it/s]Loading weights:  75%|███████▌  | 240/320 [00:00<00:00, 1185.51it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 1075.62it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+evaluated 50/1421
+evaluated 100/1421
+evaluated 150/1421
+evaluated 200/1421
+evaluated 250/1421
+evaluated 300/1421
+evaluated 350/1421
+evaluated 400/1421
+evaluated 450/1421
+evaluated 500/1421
+evaluated 550/1421
+evaluated 600/1421
+evaluated 650/1421
+evaluated 700/1421
+evaluated 750/1421
+evaluated 800/1421
+evaluated 850/1421
+evaluated 900/1421
+evaluated 950/1421
+evaluated 1000/1421
+evaluated 1050/1421
+evaluated 1100/1421
+evaluated 1150/1421
+evaluated 1200/1421
+evaluated 1250/1421
+evaluated 1300/1421
+evaluated 1350/1421
+evaluated 1400/1421
+evaluated 50/1354
+evaluated 100/1354
+evaluated 150/1354
+evaluated 200/1354
+evaluated 250/1354
+evaluated 300/1354
+evaluated 350/1354
+evaluated 400/1354
+evaluated 450/1354
+evaluated 500/1354
+evaluated 550/1354
+evaluated 600/1354
+evaluated 650/1354
+evaluated 700/1354
+evaluated 750/1354
+evaluated 800/1354
+evaluated 850/1354
+evaluated 900/1354
+evaluated 950/1354
+evaluated 1000/1354
+evaluated 1050/1354
+evaluated 1100/1354
+evaluated 1150/1354
+evaluated 1200/1354
+evaluated 1250/1354
+evaluated 1300/1354
+evaluated 1350/1354
+[01:09:13] scoring the baseline jaredpalmer/kev-0.8b on the same records
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 2075.82it/s]
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:   0%|          | 1/320 [00:00<00:43,  7.37it/s]Loading weights:  79%|███████▉  | 253/320 [00:00<00:00, 1267.69it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 1129.12it/s]
+evaluated 50/1421
+evaluated 100/1421
+evaluated 150/1421
+evaluated 200/1421
+evaluated 250/1421
+evaluated 300/1421
+evaluated 350/1421
+evaluated 400/1421
+evaluated 450/1421
+evaluated 500/1421
+evaluated 550/1421
+evaluated 600/1421
+evaluated 650/1421
+evaluated 700/1421
+evaluated 750/1421
+evaluated 800/1421
+evaluated 850/1421
+evaluated 900/1421
+evaluated 950/1421
+evaluated 1000/1421
+evaluated 1050/1421
+evaluated 1100/1421
+evaluated 1150/1421
+evaluated 1200/1421
+evaluated 1250/1421
+evaluated 1300/1421
+evaluated 1350/1421
+evaluated 1400/1421
+evaluated 50/1354
+evaluated 100/1354
+evaluated 150/1354
+evaluated 200/1354
+evaluated 250/1354
+evaluated 300/1354
+evaluated 350/1354
+evaluated 400/1354
+evaluated 450/1354
+evaluated 500/1354
+evaluated 550/1354
+evaluated 600/1354
+evaluated 650/1354
+evaluated 700/1354
+evaluated 750/1354
+evaluated 800/1354
+evaluated 850/1354
+evaluated 900/1354
+evaluated 950/1354
+evaluated 1000/1354
+evaluated 1050/1354
+evaluated 1100/1354
+evaluated 1150/1354
+evaluated 1200/1354
+evaluated 1250/1354
+evaluated 1300/1354
+evaluated 1350/1354
+[01:17:03] regression check: 417 public decision-v7 development records
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:   0%|          | 1/320 [00:00<00:40,  7.88it/s]Loading weights:  90%|████████▉ | 287/320 [00:00<00:00, 1493.39it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 1280.53it/s]
+evaluated 50/417
+evaluated 100/417
+evaluated 150/417
+evaluated 200/417
+evaluated 250/417
+evaluated 300/417
+evaluated 350/417
+evaluated 400/417
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 176.33it/s]
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:   0%|          | 1/320 [00:00<00:38,  8.27it/s]Loading weights:  73%|███████▎  | 234/320 [00:00<00:00, 1261.84it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 1122.05it/s]
+evaluated 50/417
+evaluated 100/417
+evaluated 150/417
+evaluated 200/417
+evaluated 250/417
+evaluated 300/417
+evaluated 350/417
+evaluated 400/417
+
+== development (6770 questions), fitted temperature 1.32 (baseline 1.46)
+                                           jaredpalmer/kev-0.8b raw  jaredpalmer/kev-0.8b calibrated              lol-chat-08b-v1 raw       lol-chat-08b-v1 calibrated
+accuracy                                                      0.398                            0.398                            0.773                            0.773
+brier (lower is better)                                       0.684                            0.659                            0.311                            0.302
+nll (lower is better)                                         1.234                            1.201                            0.574                            0.545
+ece (lower is better)                                         0.157                            0.085                            0.068                            0.024
+confident errors (p>=0.9, wrong)                              0.004                            0.001                            0.031                            0.016
+coverage at 5% error                                           0.00                             0.00                             0.50                             0.50
+mean confidence                                               0.555                            0.476                            0.841                            0.797
+
+per question (calibrated accuracy / brier):
+  category                 baseline 0.439 / 0.739   finetuned 0.734 / 0.357   n=1354
+  conda_class              baseline 0.676 / 0.467   finetuned 0.783 / 0.283   n=1354
+  severity                 baseline 0.270 / 0.769   finetuned 0.774 / 0.292   n=1354
+  target                   baseline 0.038 / 0.817   finetuned 0.767 / 0.331   n=1354
+  toxic                    baseline 0.566 / 0.505   finetuned 0.806 / 0.249   n=1354
+  acc delta (finetuned - baseline): +0.375  95% CI [+0.356, +0.395]  significant
+  brier delta (finetuned - baseline): -0.357  95% CI [-0.377, -0.337]  significant
+  ece delta (finetuned - baseline): -0.061  95% CI [-0.074, -0.044]  significant
+
+== regression check on 417 public decision-v7 development records (raw logits): baseline acc 0.813 brier 0.299 -> finetuned acc 0.808 brier 0.311
+
+200 wrong answers listed in errors.jsonl (most confident first)
+
+reports in runs/kev/lol-chat-08b-v1/ (result.json, errors.jsonl, train.log); checkpoint in /home/ubuntu/lol/runs/kev/lol-chat-08b-v1/checkpoint
+=== 01:17 kev_ec2 evaluate --dev data/kev/lol-chat/test.jsonl --cal data/kev/lol-chat/calibration.jsonl --run runs/kev/lol-chat-08b-v1/checkpoint --name lol-chat-08b-v1-test
+[01:17:51] scoring runs/kev/lol-chat-08b-v1/checkpoint on {'development': 2729, 'calibration': 1421}
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:   0%|          | 1/320 [00:00<00:42,  7.49it/s]Loading weights:  78%|███████▊  | 248/320 [00:00<00:00, 1244.96it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 1121.68it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+evaluated 50/1421
+evaluated 100/1421
+evaluated 150/1421
+evaluated 200/1421
+evaluated 250/1421
+evaluated 300/1421
+evaluated 350/1421
+evaluated 400/1421
+evaluated 450/1421
+evaluated 500/1421
+evaluated 550/1421
+evaluated 600/1421
+evaluated 650/1421
+evaluated 700/1421
+evaluated 750/1421
+evaluated 800/1421
+evaluated 850/1421
+evaluated 900/1421
+evaluated 950/1421
+evaluated 1000/1421
+evaluated 1050/1421
+evaluated 1100/1421
+evaluated 1150/1421
+evaluated 1200/1421
+evaluated 1250/1421
+evaluated 1300/1421
+evaluated 1350/1421
+evaluated 1400/1421
+evaluated 50/2729
+evaluated 100/2729
+evaluated 150/2729
+evaluated 200/2729
+evaluated 250/2729
+evaluated 300/2729
+evaluated 350/2729
+evaluated 400/2729
+evaluated 450/2729
+evaluated 500/2729
+evaluated 550/2729
+evaluated 600/2729
+evaluated 650/2729
+evaluated 700/2729
+evaluated 750/2729
+evaluated 800/2729
+evaluated 850/2729
+evaluated 900/2729
+evaluated 950/2729
+evaluated 1000/2729
+evaluated 1050/2729
+evaluated 1100/2729
+evaluated 1150/2729
+evaluated 1200/2729
+evaluated 1250/2729
+evaluated 1300/2729
+evaluated 1350/2729
+evaluated 1400/2729
+evaluated 1450/2729
+evaluated 1500/2729
+evaluated 1550/2729
+evaluated 1600/2729
+evaluated 1650/2729
+evaluated 1700/2729
+evaluated 1750/2729
+evaluated 1800/2729
+evaluated 1850/2729
+evaluated 1900/2729
+evaluated 1950/2729
+evaluated 2000/2729
+evaluated 2050/2729
+evaluated 2100/2729
+evaluated 2150/2729
+evaluated 2200/2729
+evaluated 2250/2729
+evaluated 2300/2729
+evaluated 2350/2729
+evaluated 2400/2729
+evaluated 2450/2729
+evaluated 2500/2729
+evaluated 2550/2729
+evaluated 2600/2729
+evaluated 2650/2729
+evaluated 2700/2729
+
+== development (13645 questions), fitted temperature 1.32
+                                           lol-chat-08b-v1-test raw  lol-chat-08b-v1-test calibrated
+accuracy                                                      0.771                            0.771
+brier (lower is better)                                       0.319                            0.311
+nll (lower is better)                                         0.594                            0.563
+ece (lower is better)                                         0.064                            0.024
+confident errors (p>=0.9, wrong)                              0.034                            0.017
+coverage at 5% error                                           0.47                             0.47
+mean confidence                                               0.835                            0.792
+
+per question (calibrated accuracy / brier):
+  category                 0.730 / 0.367   n=2729
+  conda_class              0.798 / 0.275   n=2729
+  severity                 0.770 / 0.303   n=2729
+  target                   0.756 / 0.348   n=2729
+  toxic                    0.802 / 0.261   n=2729
+
+200 wrong answers listed in errors.jsonl (most confident first)
+
+reports in runs/kev/lol-chat-08b-v1-test/ (result.json, errors.jsonl, development/report.json)
+=== 01:29 kev_ec2 evaluate --dev data/kev/lol-chat/test.jsonl --cal data/kev/lol-chat/calibration.jsonl --run jaredpalmer/kev-0.8b --name lol-chat-08b-base-test
+[01:29:36] scoring jaredpalmer/kev-0.8b on {'development': 2729, 'calibration': 1421}
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 2113.59it/s]
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:   0%|          | 1/320 [00:00<00:38,  8.18it/s]Loading weights:  73%|███████▎  | 234/320 [00:00<00:00, 1247.21it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 1134.53it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+evaluated 50/1421
+evaluated 100/1421
+evaluated 150/1421
+evaluated 200/1421
+evaluated 250/1421
+evaluated 300/1421
+evaluated 350/1421
+evaluated 400/1421
+evaluated 450/1421
+evaluated 500/1421
+evaluated 550/1421
+evaluated 600/1421
+evaluated 650/1421
+evaluated 700/1421
+evaluated 750/1421
+evaluated 800/1421
+evaluated 850/1421
+evaluated 900/1421
+evaluated 950/1421
+evaluated 1000/1421
+evaluated 1050/1421
+evaluated 1100/1421
+evaluated 1150/1421
+evaluated 1200/1421
+evaluated 1250/1421
+evaluated 1300/1421
+evaluated 1350/1421
+evaluated 1400/1421
+evaluated 50/2729
+evaluated 100/2729
+evaluated 150/2729
+evaluated 200/2729
+evaluated 250/2729
+evaluated 300/2729
+evaluated 350/2729
+evaluated 400/2729
+evaluated 450/2729
+evaluated 500/2729
+evaluated 550/2729
+evaluated 600/2729
+evaluated 650/2729
+evaluated 700/2729
+evaluated 750/2729
+evaluated 800/2729
+evaluated 850/2729
+evaluated 900/2729
+evaluated 950/2729
+evaluated 1000/2729
+evaluated 1050/2729
+evaluated 1100/2729
+evaluated 1150/2729
+evaluated 1200/2729
+evaluated 1250/2729
+evaluated 1300/2729
+evaluated 1350/2729
+evaluated 1400/2729
+evaluated 1450/2729
+evaluated 1500/2729
+evaluated 1550/2729
+evaluated 1600/2729
+evaluated 1650/2729
+evaluated 1700/2729
+evaluated 1750/2729
+evaluated 1800/2729
+evaluated 1850/2729
+evaluated 1900/2729
+evaluated 1950/2729
+evaluated 2000/2729
+evaluated 2050/2729
+evaluated 2100/2729
+evaluated 2150/2729
+evaluated 2200/2729
+evaluated 2250/2729
+evaluated 2300/2729
+evaluated 2350/2729
+evaluated 2400/2729
+evaluated 2450/2729
+evaluated 2500/2729
+evaluated 2550/2729
+evaluated 2600/2729
+evaluated 2650/2729
+evaluated 2700/2729
+
+== development (13645 questions), fitted temperature 1.46
+                                           lol-chat-08b-base-test raw  lol-chat-08b-base-test calibrated
+accuracy                                                        0.413                              0.413
+brier (lower is better)                                         0.678                              0.655
+nll (lower is better)                                           1.233                              1.199
+ece (lower is better)                                           0.146                              0.082
+confident errors (p>=0.9, wrong)                                0.007                              0.001
+coverage at 5% error                                             0.00                               0.00
+mean confidence                                                 0.557                              0.478
+
+per question (calibrated accuracy / brier):
+  category                 0.464 / 0.737   n=2729
+  conda_class              0.685 / 0.465   n=2729
+  severity                 0.277 / 0.765   n=2729
+  target                   0.044 / 0.818   n=2729
+  toxic                    0.594 / 0.492   n=2729
+
+200 wrong answers listed in errors.jsonl (most confident first)
+
+reports in runs/kev/lol-chat-08b-base-test/ (result.json, errors.jsonl, development/report.json)
+=== 01:41 kev_ec2 compare --a lol-chat-08b-v1-test --b lol-chat-08b-base-test
+                                      lol-chat-08b-v1-test  lol-chat-08b-base-test
+accuracy                                             0.771                   0.413
+brier (lower is better)                              0.311                   0.655
+nll (lower is better)                                0.563                   1.199
+ece (lower is better)                                0.024                   0.082
+confident errors (p>=0.9, wrong)                     0.017                   0.001
+coverage at 5% error                                  0.47                    0.00
+mean confidence                                      0.792                   0.478
+acc delta (lol-chat-08b-v1-test - lol-chat-08b-base-test): +0.358  95% CI [+0.344, +0.372]  significant
+brier delta (lol-chat-08b-v1-test - lol-chat-08b-base-test): -0.345  95% CI [-0.359, -0.330]  significant
+ece delta (lol-chat-08b-v1-test - lol-chat-08b-base-test): -0.057  95% CI [-0.067, -0.044]  significant
+=== 01:41 kev_ec2 evaluate --dev data/kev/lol-chat/test-ctx.jsonl --cal data/kev/lol-chat/calibration.jsonl --run runs/kev/lol-chat-08b-v1/checkpoint --name lol-chat-08b-v1-test-ctx
+[01:41:31] scoring runs/kev/lol-chat-08b-v1/checkpoint on {'development': 2729, 'calibration': 1421}
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:   0%|          | 1/320 [00:00<00:44,  7.19it/s]Loading weights:  82%|████████▏ | 263/320 [00:00<00:00, 1331.06it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 1151.02it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+evaluated 50/1421
+evaluated 100/1421
+evaluated 150/1421
+evaluated 200/1421
+evaluated 250/1421
+evaluated 300/1421
+evaluated 350/1421
+evaluated 400/1421
+evaluated 450/1421
+evaluated 500/1421
+evaluated 550/1421
+evaluated 600/1421
+evaluated 650/1421
+evaluated 700/1421
+evaluated 750/1421
+evaluated 800/1421
+evaluated 850/1421
+evaluated 900/1421
+evaluated 950/1421
+evaluated 1000/1421
+evaluated 1050/1421
+evaluated 1100/1421
+evaluated 1150/1421
+evaluated 1200/1421
+evaluated 1250/1421
+evaluated 1300/1421
+evaluated 1350/1421
+evaluated 1400/1421
+evaluated 50/2729
+evaluated 100/2729
+evaluated 150/2729
+evaluated 200/2729
+evaluated 250/2729
+evaluated 300/2729
+evaluated 350/2729
+evaluated 400/2729
+evaluated 450/2729
+evaluated 500/2729
+evaluated 550/2729
+evaluated 600/2729
+evaluated 650/2729
+evaluated 700/2729
+evaluated 750/2729
+evaluated 800/2729
+evaluated 850/2729
+evaluated 900/2729
+evaluated 950/2729
+evaluated 1000/2729
+evaluated 1050/2729
+evaluated 1100/2729
+evaluated 1150/2729
+evaluated 1200/2729
+evaluated 1250/2729
+evaluated 1300/2729
+evaluated 1350/2729
+evaluated 1400/2729
+evaluated 1450/2729
+evaluated 1500/2729
+evaluated 1550/2729
+evaluated 1600/2729
+evaluated 1650/2729
+evaluated 1700/2729
+evaluated 1750/2729
+evaluated 1800/2729
+evaluated 1850/2729
+evaluated 1900/2729
+evaluated 1950/2729
+evaluated 2000/2729
+evaluated 2050/2729
+evaluated 2100/2729
+evaluated 2150/2729
+evaluated 2200/2729
+evaluated 2250/2729
+evaluated 2300/2729
+evaluated 2350/2729
+evaluated 2400/2729
+evaluated 2450/2729
+evaluated 2500/2729
+evaluated 2550/2729
+evaluated 2600/2729
+evaluated 2650/2729
+evaluated 2700/2729
+
+== development (13645 questions), fitted temperature 1.32
+                                           lol-chat-08b-v1-test-ctx raw  lol-chat-08b-v1-test-ctx calibrated
+accuracy                                                          0.745                                0.745
+brier (lower is better)                                           0.363                                0.351
+nll (lower is better)                                             0.707                                0.648
+ece (lower is better)                                             0.090                                0.051
+confident errors (p>=0.9, wrong)                                  0.051                                0.030
+coverage at 5% error                                               0.33                                 0.34
+mean confidence                                                   0.835                                0.792
+
+per question (calibrated accuracy / brier):
+  category                 0.692 / 0.429   n=2729
+  conda_class              0.798 / 0.275   n=2729
+  severity                 0.734 / 0.352   n=2729
+  target                   0.726 / 0.396   n=2729
+  toxic                    0.771 / 0.305   n=2729
+
+200 wrong answers listed in errors.jsonl (most confident first)
+
+reports in runs/kev/lol-chat-08b-v1-test-ctx/ (result.json, errors.jsonl, development/report.json)
+=== 01:53 kev_ec2 evaluate --dev data/kev/lol-chat/test-ctx.jsonl --cal data/kev/lol-chat/calibration.jsonl --run jaredpalmer/kev-0.8b --name lol-chat-08b-base-test-ctx
+[01:53:17] scoring jaredpalmer/kev-0.8b on {'development': 2729, 'calibration': 1421}
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 2041.91it/s]
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:   0%|          | 1/320 [00:00<00:42,  7.52it/s]Loading weights:  75%|███████▌  | 240/320 [00:00<00:00, 1234.87it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 1116.87it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+evaluated 50/1421
+evaluated 100/1421
+evaluated 150/1421
+evaluated 200/1421
+evaluated 250/1421
+evaluated 300/1421
+evaluated 350/1421
+evaluated 400/1421
+evaluated 450/1421
+evaluated 500/1421
+evaluated 550/1421
+evaluated 600/1421
+evaluated 650/1421
+evaluated 700/1421
+evaluated 750/1421
+evaluated 800/1421
+evaluated 850/1421
+evaluated 900/1421
+evaluated 950/1421
+evaluated 1000/1421
+evaluated 1050/1421
+evaluated 1100/1421
+evaluated 1150/1421
+evaluated 1200/1421
+evaluated 1250/1421
+evaluated 1300/1421
+evaluated 1350/1421
+evaluated 1400/1421
+evaluated 50/2729
+evaluated 100/2729
+evaluated 150/2729
+evaluated 200/2729
+evaluated 250/2729
+evaluated 300/2729
+evaluated 350/2729
+evaluated 400/2729
+evaluated 450/2729
+evaluated 500/2729
+evaluated 550/2729
+evaluated 600/2729
+evaluated 650/2729
+evaluated 700/2729
+evaluated 750/2729
+evaluated 800/2729
+evaluated 850/2729
+evaluated 900/2729
+evaluated 950/2729
+evaluated 1000/2729
+evaluated 1050/2729
+evaluated 1100/2729
+evaluated 1150/2729
+evaluated 1200/2729
+evaluated 1250/2729
+evaluated 1300/2729
+evaluated 1350/2729
+evaluated 1400/2729
+evaluated 1450/2729
+evaluated 1500/2729
+evaluated 1550/2729
+evaluated 1600/2729
+evaluated 1650/2729
+evaluated 1700/2729
+evaluated 1750/2729
+evaluated 1800/2729
+evaluated 1850/2729
+evaluated 1900/2729
+evaluated 1950/2729
+evaluated 2000/2729
+evaluated 2050/2729
+evaluated 2100/2729
+evaluated 2150/2729
+evaluated 2200/2729
+evaluated 2250/2729
+evaluated 2300/2729
+evaluated 2350/2729
+evaluated 2400/2729
+evaluated 2450/2729
+evaluated 2500/2729
+evaluated 2550/2729
+evaluated 2600/2729
+evaluated 2650/2729
+evaluated 2700/2729
+
+== development (13645 questions), fitted temperature 1.46
+                                           lol-chat-08b-base-test-ctx raw  lol-chat-08b-base-test-ctx calibrated
+accuracy                                                            0.408                                  0.408
+brier (lower is better)                                             0.684                                  0.660
+nll (lower is better)                                               1.252                                  1.212
+ece (lower is better)                                               0.150                                  0.082
+confident errors (p>=0.9, wrong)                                    0.007                                  0.001
+coverage at 5% error                                                 0.00                                   0.00
+mean confidence                                                     0.557                                  0.478
+
+per question (calibrated accuracy / brier):
+  category                 0.444 / 0.750   n=2729
+  conda_class              0.685 / 0.465   n=2729
+  severity                 0.295 / 0.755   n=2729
+  target                   0.034 / 0.832   n=2729
+  toxic                    0.583 / 0.499   n=2729
+
+200 wrong answers listed in errors.jsonl (most confident first)
+
+reports in runs/kev/lol-chat-08b-base-test-ctx/ (result.json, errors.jsonl, development/report.json)
+=== 02:05 kev_ec2 compare --a lol-chat-08b-v1-test-ctx --b lol-chat-08b-base-test-ctx
+                                      lol-chat-08b-v1-test-ctx  lol-chat-08b-base-test-ctx
+accuracy                                                 0.745                       0.408
+brier (lower is better)                                  0.351                       0.660
+nll (lower is better)                                    0.648                       1.212
+ece (lower is better)                                    0.051                       0.082
+confident errors (p>=0.9, wrong)                         0.030                       0.001
+coverage at 5% error                                      0.34                        0.00
+mean confidence                                          0.792                       0.478
+acc delta (lol-chat-08b-v1-test-ctx - lol-chat-08b-base-test-ctx): +0.336  95% CI [+0.322, +0.350]  significant
+brier delta (lol-chat-08b-v1-test-ctx - lol-chat-08b-base-test-ctx): -0.309  95% CI [-0.325, -0.293]  significant
+ece delta (lol-chat-08b-v1-test-ctx - lol-chat-08b-base-test-ctx): -0.031  95% CI [-0.045, -0.017]  significant
+### Sun Nov  8 02:05:12 UTC 2026 done. Log: runs/kev/lol-chat-08b-v1-20261107-2359.log
