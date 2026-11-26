@@ -8,7 +8,8 @@ input with message + game context (rosters, speaker, earlier chat). CS230 projec
 | --- | --- |
 | Code, logs, metrics, error review | this repo (~2 MB) |
 | Labels, games, Kev records, per-question test predictions | [datasets/CS230-lol/kev-lol-toxicity](https://huggingface.co/datasets/CS230-lol/kev-lol-toxicity) (private) |
-| Fine-tuned models (best at the root, the other 4 runs in `variants/`) | [CS230-lol/kev-0.8b-lol-toxicity](https://huggingface.co/CS230-lol/kev-0.8b-lol-toxicity) (private) |
+| Fine-tuned 0.8B models (best at the root, the other 5 runs in `variants/`) | [CS230-lol/kev-0.8b-lol-toxicity](https://huggingface.co/CS230-lol/kev-0.8b-lol-toxicity) (private) |
+| Fine-tuned Kev-4B (best overall) | [CS230-lol/kev-4b-lol-toxicity](https://huggingface.co/CS230-lol/kev-4b-lol-toxicity) (private) |
 | Labelling pipeline (rubric, LLM calls, voting, adjudication) | [CS230-lol/lol-toxicity-review](https://github.com/CS230-lol/lol-toxicity-review) |
 | Source match data | `datasets/CS230-lol/lol-replay-events` (private, revision `5bc1042`) |
 
