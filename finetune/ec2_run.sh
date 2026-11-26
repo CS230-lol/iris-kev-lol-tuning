@@ -15,8 +15,8 @@ DATA=data/kev/lol-$VARIANT
 INIT=jaredpalmer/kev-$SIZE
 TAG=lol-$VARIANT-${SIZE/./}
 RUN=${RUN:-$TAG-v1}
-mkdir -p runs/kev
-LOG=runs/kev/$RUN-$(date +%Y%m%d-%H%M).log
+mkdir -p runs/kev/logs
+LOG=runs/kev/logs/$RUN-$(date +%Y%m%d-%H%M).log
 exec > >(tee -a "$LOG") 2>&1
 k() { echo "=== $(date '+%H:%M') kev_ec2 $*"; "$PY" finetune/kev_ec2.py "$@" || echo "!!! failed: $*"; }
 
