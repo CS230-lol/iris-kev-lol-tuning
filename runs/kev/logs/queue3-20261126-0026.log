@@ -1,0 +1,77 @@
+### 2026-11-26 00:26:44 start (b)
+### 2026-11-26 02:07:43 end (b) exit 0
+### 2026-11-26 02:07:43 start (a)
+### 2026-11-26 14:11:39 end (a) exit 0
+== lol-chat-4b-e2-test vs lol-chat-08b-e2-test
+                                     lol-chat-4b-e2-test  lol-chat-08b-e2-test
+accuracy                                           0.849                 0.794
+brier (lower is better)                            0.220                 0.285
+nll (lower is better)                              0.413                 0.527
+ece (lower is better)                              0.018                 0.019
+confident errors (p>=0.9, wrong)                   0.021                 0.017
+coverage at 5% error                                0.66                  0.53
+mean confidence                                    0.859                 0.809
+acc delta (lol-chat-4b-e2-test - lol-chat-08b-e2-test): +0.054  95% CI [+0.043, +0.066]  significant
+brier delta (lol-chat-4b-e2-test - lol-chat-08b-e2-test): -0.064  95% CI [-0.076, -0.053]  significant
+ece delta (lol-chat-4b-e2-test - lol-chat-08b-e2-test): -0.001  95% CI [-0.010, +0.005]
+== lol-text-08b-st2042-test vs lol-text-08b-e2-test
+                                    lol-text-08b-st2042-test      lol-text-08b-e2-test
+accuracy                                               0.779                     0.768
+brier (lower is better)                                0.309                     0.320
+nll (lower is better)                                  0.560                     0.576
+ece (lower is better)                                  0.029                     0.025
+confident errors (p>=0.9, wrong)                       0.021                     0.020
+coverage at 5% error                                    0.46                      0.44
+mean confidence                                        0.805                     0.792
+acc delta (lol-text-08b-st2042-test - lol-text-08b-e2-test): +0.012  95% CI [+0.008, +0.015]  significant
+brier delta (lol-text-08b-st2042-test - lol-text-08b-e2-test): -0.011  95% CI [-0.014, -0.009]  significant
+ece delta (lol-text-08b-st2042-test - lol-text-08b-e2-test): +0.004  95% CI [-0.002, +0.007]
+== lol-chat-08b-e2-test vs lol-text-08b-st2042-test
+                                        lol-chat-08b-e2-test  lol-text-08b-st2042-test
+accuracy                                               0.794                     0.779
+brier (lower is better)                                0.285                     0.309
+nll (lower is better)                                  0.527                     0.560
+ece (lower is better)                                  0.019                     0.029
+confident errors (p>=0.9, wrong)                       0.017                     0.021
+coverage at 5% error                                    0.53                      0.46
+mean confidence                                        0.809                     0.805
+acc delta (lol-chat-08b-e2-test - lol-text-08b-st2042-test): +0.015  95% CI [+0.005, +0.025]  significant
+brier delta (lol-chat-08b-e2-test - lol-text-08b-st2042-test): -0.024  95% CI [-0.034, -0.015]  significant
+ece delta (lol-chat-08b-e2-test - lol-text-08b-st2042-test): -0.010  95% CI [-0.017, +0.001]
+== lol-chat-4b-e2-test-ctx vs lol-chat-08b-e2-test-ctx
+                                     lol-chat-4b-e2-test-ctx  lol-chat-08b-e2-test-ctx
+accuracy                                               0.832                     0.768
+brier (lower is better)                                0.248                     0.324
+nll (lower is better)                                  0.486                     0.618
+ece (lower is better)                                  0.031                     0.043
+confident errors (p>=0.9, wrong)                       0.033                     0.030
+coverage at 5% error                                    0.53                      0.38
+mean confidence                                        0.859                     0.809
+acc delta (lol-chat-4b-e2-test-ctx - lol-chat-08b-e2-test-ctx): +0.063  95% CI [+0.053, +0.074]  significant
+brier delta (lol-chat-4b-e2-test-ctx - lol-chat-08b-e2-test-ctx): -0.076  95% CI [-0.087, -0.064]  significant
+ece delta (lol-chat-4b-e2-test-ctx - lol-chat-08b-e2-test-ctx): -0.012  95% CI [-0.021, -0.002]  significant
+== lol-text-08b-st2042-test-ctx vs lol-text-08b-e2-test-ctx
+                                    lol-text-08b-st2042-test-ctx      lol-text-08b-e2-test-ctx
+accuracy                                                   0.747                         0.736
+brier (lower is better)                                    0.352                         0.361
+nll (lower is better)                                      0.635                         0.648
+ece (lower is better)                                      0.059                         0.056
+confident errors (p>=0.9, wrong)                           0.033                         0.032
+coverage at 5% error                                        0.28                          0.20
+mean confidence                                            0.805                         0.792
+acc delta (lol-text-08b-st2042-test-ctx - lol-text-08b-e2-test-ctx): +0.011  95% CI [+0.007, +0.014]  significant
+brier delta (lol-text-08b-st2042-test-ctx - lol-text-08b-e2-test-ctx): -0.009  95% CI [-0.012, -0.007]  significant
+ece delta (lol-text-08b-st2042-test-ctx - lol-text-08b-e2-test-ctx): +0.003  95% CI [-0.001, +0.006]
+== lol-chat-08b-e2-test-ctx vs lol-text-08b-st2042-test-ctx
+                                        lol-chat-08b-e2-test-ctx  lol-text-08b-st2042-test-ctx
+accuracy                                                   0.768                         0.747
+brier (lower is better)                                    0.324                         0.352
+nll (lower is better)                                      0.618                         0.635
+ece (lower is better)                                      0.043                         0.059
+confident errors (p>=0.9, wrong)                           0.030                         0.033
+coverage at 5% error                                        0.38                          0.28
+mean confidence                                            0.809                         0.805
+acc delta (lol-chat-08b-e2-test-ctx - lol-text-08b-st2042-test-ctx): +0.021  95% CI [+0.012, +0.030]  significant
+brier delta (lol-chat-08b-e2-test-ctx - lol-text-08b-st2042-test-ctx): -0.027  95% CI [-0.036, -0.018]  significant
+ece delta (lol-chat-08b-e2-test-ctx - lol-text-08b-st2042-test-ctx): -0.016  95% CI [-0.024, -0.007]  significant
+### 2026-11-26 14:12:30 QUEUE3 done; shutting down

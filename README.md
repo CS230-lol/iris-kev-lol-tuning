@@ -44,8 +44,13 @@ Calibrated; accuracy and macro-F1 averaged over the 5 questions; toxic F1 = F1 o
 | text, 1 epoch | 0.729 | 0.470 | 0.361 | 0.030 | 0.564 |
 | text, 1 epoch, seed 1 | 0.728 | 0.464 | 0.363 | 0.030 | 0.593 |
 | text, 2 epochs | 0.768 | 0.532 | 0.320 | 0.025 | 0.667 |
+| text, 2,042 steps (= chat 2 epochs) | 0.779 | 0.547 | 0.309 | 0.029 | 0.685 |
 | chat, 1 epoch | 0.771 | 0.511 | 0.311 | 0.024 | 0.664 |
-| **chat, 2 epochs** | **0.794** | **0.556** | **0.285** | **0.019** | **0.733** |
+| chat, 2 epochs | 0.794 | 0.556 | 0.285 | 0.019 | 0.733 |
+| kev-4b (base), chat input | 0.620 | 0.459 | 0.492 | 0.025 | 0.550 |
+| **kev-4b, chat, 2 epochs** | **0.849** | **0.697** | **0.220** | **0.018** | **0.794** |
+
+Fine-tuned rows are Kev-0.8B unless they say 4B.
 
 Paired bootstrap (resampling test utterances), accuracy difference with 95% CI:
 
@@ -56,6 +61,10 @@ Paired bootstrap (resampling test utterances), accuracy difference with 95% CI:
 | seed 1 vs seed 0 (text, 1 epoch) | -0.002 [-0.006, +0.003] | -0.000 [-0.005, +0.004] |
 | 2 epochs vs 1 (text) | +0.038 [+0.031, +0.046] | +0.037 [+0.029, +0.045] |
 | chat vs text, 2 epochs | +0.026 [+0.017, +0.036] | +0.032 [+0.022, +0.041] |
+| text 2,042 steps vs text 2 epochs | +0.012 [+0.008, +0.015] | +0.011 [+0.007, +0.014] |
+| chat vs text, equal steps (2,042) | +0.015 [+0.005, +0.024] | +0.021 [+0.012, +0.031] |
+| 4B chat 2 epochs vs 4B base | +0.229 [+0.215, +0.242] | +0.223 [+0.210, +0.236] |
+| 4B vs 0.8B, chat 2 epochs | +0.054 [+0.042, +0.067] | +0.063 [+0.053, +0.074] |
 
 Full tables (game-aware gold, per question, macro-F1 and toxic F1 CIs, training runs):
 [`results/RESULTS.md`](results/RESULTS.md).
@@ -64,10 +73,15 @@ Full tables (game-aware gold, per question, macro-F1 and toxic F1 CIs, training 
 - Kev as released does worse with the longer chat input (target 0.04): it has not learned which line to judge.
 - Seed noise is about 0.2 points of accuracy; toxic F1 moves more (3 points) because many toxic probabilities sit near 0.5.
 - One epoch is undertrained.
-- Context helps: chat beats text by 2.6 points at 2 epochs (3.2 on the game-aware gold). Chat still takes about 30%
-  more optimizer steps per epoch (2,042 vs 1,588 at 2 epochs), so part of the gap may be training length.
-- No forgetting: 417 public decision-v7 records stay at 0.81 for every run.
-- Every model loses about 3 points on the game-aware gold: some meanings need game events the model does not see.
+- Context helps, but less than the first comparison suggested. Chat beats text by 2.6 points at 2 epochs, but chat also
+  takes about 30% more optimizer steps (2,042 vs 1,588). Retraining text to the same 2,042 steps gains 1.2 points, and
+  chat still wins by 1.5 points (2.1 on the game-aware gold). Toxic F1 gains 4.8 points; macro-F1 does not change
+  significantly (+0.008 [-0.006, +0.021]).
+- Size helps most: Kev-4B fine-tuned on chat reaches 0.849, 5.4 points above the 0.8B model (6.3 on the game-aware
+  gold). Macro-F1 gains 14 points, mostly on the rare options of target and category. The released 4B already does
+  better than the released 0.8B on chat input (0.620 vs 0.413).
+- No forgetting: 417 public decision-v7 records stay at about 0.81 for every 0.8B run (0.862 -> 0.858 for 4B).
+- Fine-tuned models lose about 2-3 points on the game-aware gold: some meanings need game events the model does not see.
 
 ### What the errors are
 
@@ -84,14 +98,16 @@ on human-labelled datasets (CONDA, the team's other sets), at least the shared `
 ## Setup
 
 One NVIDIA A10G 24 GB: AWS **g5.2xlarge, us-east-2**, Deep Learning Base OSS Nvidia Driver GPU AMI (Ubuntu 22.04),
-150 GB gp3. Peak GPU memory 8.1 GB. Python 3.13, torch 2.8.0+cu128, transformers 5.22.2, flash-linear-attention 0.5.2,
+150 GB gp3. Peak GPU memory 8.1 GB for 0.8B; 4B needs batch 1 x accum 8 (same effective batch 8; 2 x 4 peaked at
+20.0 of 22.5 GiB) and about 19.5 GB. Python 3.13, torch 2.8.0+cu128, transformers 5.22.2, flash-linear-attention 0.5.2,
 **triton 3.7.1** (3.9 breaks fla 0.5.2), Kev at commit `fc4a17e`.
 
 Training (`kev.train --init_from jaredpalmer/kev-0.8b`, same recipe as the `kev-finetune` skill): LoRA r=16, alpha 32,
 dropout 0.05 on attention and MLP projections, plus the pointer head; lr 2e-5, batch 4 x accum 2, bf16, gradient
 checkpointing, 2,000 decision-v7 replay records. Speed: about 0.2 s per record (text) and 0.3 s (chat) to train,
 0.1 s to evaluate. Run times: text 1 epoch 38 min, chat 2 epochs 2 h; all 5 runs plus evaluation about 9 h of instance
-time (about $11 on-demand).
+time (about $11 on-demand). Kev-4B: about 1.06 s per record, 8 h 10 min for the 2-epoch training run (with its own dev and forgetting checks), 4 h to score lol-test
+(fine-tuned and base, both golds). The 4B and 2,042-step runs used transformers 5.24.1.
 
 ## Layout
 
@@ -102,6 +118,9 @@ finetune/kev_ec2.py         validate / train / evaluate / compare on one CUDA bo
 finetune/ec2_setup.sh       one-time environment on the instance
 finetune/ec2_run.sh         one variant x size: train, score lol-test (both golds) vs base, paired bootstrap, log
 finetune/queue2.sh          the extra runs (seed 1, 2 epochs) as queued
+finetune/queue3.sh          equal-steps text run and Kev-4B, then comparisons and instance stop
+finetune/mem_test.sh        40-step memory test for 4B
+human_check/                blind 200-utterance human labelling sample, guide and scorer
 finetune/report_metrics.py  results/RESULTS.md from the saved predictions (no GPU)
 results/                    RESULTS.md, ERROR_REVIEW.md
 runs/kev/<run>/             training: result.json, config.json, training_{config,metrics}.json, train.log, errors.jsonl

@@ -11,11 +11,12 @@ The rows.json files are large and live in the Hugging Face dataset (CS230-lol/ke
 download it into the repo root first.
 """
 import json
+import os
 import random
 import sys
 from pathlib import Path
 
-RUNS = Path(__file__).resolve().parent.parent / "runs" / "kev"
+RUNS = Path(os.environ.get("KEV_RUNS") or Path(__file__).resolve().parent.parent / "runs" / "kev")
 QUESTIONS = ["toxic", "conda_class", "severity", "target", "category"]
 MODELS = [  # (eval prefix, label)
     ("lol-text-08b-base", "Kev-0.8B as is, text input"),
@@ -25,6 +26,9 @@ MODELS = [  # (eval prefix, label)
     ("lol-text-08b-e2", "text, 2 epochs"),
     ("lol-chat-08b-v1", "chat, 1 epoch"),
     ("lol-chat-08b-e2", "chat, 2 epochs"),
+    ("lol-text-08b-st2042", "text, 2,042 steps"),
+    ("lol-chat-4b-base", "Kev-4B as is, chat input"),
+    ("lol-chat-4b-e2", "Kev-4B, chat, 2 epochs"),
 ]
 TRAIN_RUNS = [m for m, _ in MODELS if "base" not in m]
 PAIRS = [  # (a, b): a - b
@@ -35,6 +39,10 @@ PAIRS = [  # (a, b): a - b
     ("lol-chat-08b-e2", "lol-chat-08b-v1"),
     ("lol-chat-08b-v1", "lol-text-08b-v1"),
     ("lol-chat-08b-e2", "lol-text-08b-e2"),
+    ("lol-text-08b-st2042", "lol-text-08b-e2"),
+    ("lol-chat-08b-e2", "lol-text-08b-st2042"),
+    ("lol-chat-4b-e2", "lol-chat-4b-base"),
+    ("lol-chat-4b-e2", "lol-chat-08b-e2"),
 ]
 B = 1000
 
@@ -114,7 +122,7 @@ def main():
       "trained or calibrated on; 5 questions per utterance. Accuracy, Brier and ECE are after temperature scaling "
       "(fitted on lol-train calibration); accuracy and F1 use the most probable option, so temperature does not "
       "change them. Macro-F1 averages F1 over the options that occur (in gold or predictions); the rare options "
-      "make it much lower than accuracy. Toxic F1 = F1 of toxic = true (913 of 2,729 test utterances).\n\n")
+      "make it much lower than accuracy. Toxic F1 = F1 of toxic = true (913 of 2,729 test utterances). Fine-tuned rows are Kev-0.8B unless they say 4B.\n\n")
 
     for gold, title in golds.items():
         w(f"## {title}\n\n")
@@ -172,10 +180,11 @@ def main():
             tm_path = RUNS / m / "checkpoint" / "training_metrics.json"
         tm = json.loads(tm_path.read_text())
         steps = tm["optimizer_steps"]
+        epochs = cfg["epochs"] if "st2042" not in m else f"{cfg['epochs']} (capped at {steps} steps)"
         bs = d["bootstrap"]["acc"]
         lo, hi = bs["ci95"]
         reg = d["regression"]
-        w(f"| {labels[m]} | {cfg['epochs']} | {cfg['seed']} | {d['data']['train']['records']} + {cfg['replay']} replay | {steps} | "
+        w(f"| {labels[m]} | {epochs} | {cfg['seed']} | {d['data']['train']['records']} + {cfg['replay']} replay | {steps} | "
           f"{d['wall_seconds'] // 60} | {f(d['baseline']['development']['calibrated']['acc'])} -> "
           f"{f(d['development']['calibrated']['acc'])} | {sgn(bs['micro_acc_delta'])} [{sgn(lo)}, {sgn(hi)}] | "
           f"{f(reg['baseline']['acc'])} -> {f(reg['finetuned']['acc'])} (n={reg['n']}) |\n")
