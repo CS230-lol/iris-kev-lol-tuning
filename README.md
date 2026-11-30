@@ -93,8 +93,12 @@ sarcasm and taunts ("gottem", "ty for kda"), Chinese gamer slang ("sb", "x9"), a
 options (A, sexual_crude), and sometimes answers the 5 questions inconsistently. The review was done by an LLM
 (Claude) and still needs a human check.
 
-**Caveat:** all scores measure agreement with LLM labels, not people. The planned check is to evaluate these models
-on human-labelled datasets (CONDA, the team's other sets), at least the shared `toxic` question.
+**Caveat:** all scores above measure agreement with LLM labels, not people. A human check
+([`results/HUMAN_CHECK.md`](results/HUMAN_CHECK.md)): Iris labelled 200 test utterances (100 where the two LLMs agreed,
+100 adjudicated) blind to all labels. She agrees with the LLM gold on 0.920 of `toxic` (kappa 0.84) and 0.885 of E/I/A/O
+(kappa 0.81). Kev-4B agrees with her on `toxic` about as well as with the LLMs (0.845 vs 0.835; adjudicated 0.79 vs
+0.75), so the LLM-label scores do not overstate agreement with this annotator. One annotator, so no human-human
+agreement yet.
 
 ## Setup
 

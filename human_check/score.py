@@ -115,7 +115,9 @@ def main():
         kev = kev_labels(a.kev, key)
         for name, h in humans.items():
             compare("Kev", kev, f"human {name}", h, key)
-        compare("Kev", kev, "LLM chat-only meaning", gold["LLM chat-only meaning"], key)
+        # Kev's own golds: toxic = chat-only meaning in {E, I}; conda_class = CONDA-convention class.
+        own = {i: (k["intentClass"], k["chatMeaningClass"] in ("E", "I")) for i, k in key.items()}
+        compare("Kev", kev, "its LLM gold (class: CONDA convention, toxic: chat-only meaning)", own, key)
 
 
 if __name__ == "__main__":
