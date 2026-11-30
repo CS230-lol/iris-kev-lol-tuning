@@ -1,6 +1,8 @@
 # Human check of the LoL labels
 
-200 lol-test utterances (100 where the two LLM labelers agreed, 100 adjudicated; seed 230), labelled by Iris without seeing any LLM or model label (`human_check/human_Iris.csv`; sample, guide and scorer in `human_check/`). Kev's `toxic` question is trained on the chat-only meaning label (E or I) and its 4-way `conda_class` on the CONDA-convention label, so "its LLM gold" uses those; the human labelled by meaning, so Kev-vs-human class agreement mixes the two conventions. The sample is half adjudicated, while 23% of lol-test is: stratum rows are the comparable numbers.
+**Not independent.** These labels were made with an LLM's help, so their agreement with the LLM labels is inflated and they do not validate the LLM labels or Kev's scores. They are kept as a record and are not in the report. An independent labeller (no AI help) is needed for a real check.
+
+200 lol-test utterances (100 where the two LLM labelers agreed, 100 adjudicated; seed 230), labelled by Iris without seeing the committee's or Kev's labels, but asking an LLM for advice on items she was unsure of (English is not her first language) (`human_check/human_Iris.csv`; sample, guide and scorer in `human_check/`). Kev's `toxic` question is trained on the chat-only meaning label (E or I) and its 4-way `conda_class` on the CONDA-convention label, so "its LLM gold" uses those; the human labelled by meaning, so Kev-vs-human class agreement mixes the two conventions. The sample is half adjudicated, while 23% of lol-test is: stratum rows are the comparable numbers.
 
 ## Scores with Kev = `lol-chat-4b-e2`
 
